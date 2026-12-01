@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- No external scripts, styles, fonts, analytics or requests. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Ask Cocco: an AI assistant that prepares, you decide. Android beta.">
+  <title>Ask Cocco</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+  <!-- ask-cocco/ask-cocco.github.io and https://mipago.com are filled in by the APK workflow when it publishes this page. -->
+  <main data-repo="ask-cocco/ask-cocco.github.io" data-donate="https://mipago.com">
+    <header>
+      <img src="assets/icon.png" alt="" width="96" height="96">
+      <h1>Ask Cocco</h1>
+      <p class="tagline" data-t="tagline"></p>
+    </header>
+
+    <a id="download" class="primary" data-t="download" href="#"></a>
+    <p class="hint" data-t="downloadHint"></p>
+
+    <section>
+      <h2 data-t="whatTitle"></h2>
+      <ul>
+        <li data-t="what1"></li>
+        <li data-t="what2"></li>
+        <li data-t="what3"></li>
+        <li data-t="what4"></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-t="installTitle"></h2>
+      <ol>
+        <li data-t="install1"></li>
+        <li data-t="install2"></li>
+        <li data-t="install3"></li>
+      </ol>
+      <p class="note" data-t="expiry"></p>
+    </section>
+
+    <section>
+      <h2 data-t="updatesTitle"></h2>
+      <p data-t="updates"></p>
+      <p><a id="releases" data-t="allVersions" href="#"></a></p>
+    </section>
+
+    <section>
+      <h2 data-t="verifyTitle"></h2>
+      <p data-t="verify"></p>
+      <code>10:D7:BD:47:8E:96:3B:5D:FB:17:73:0C:E3:0F:EC:B8:63:E4:16:B0:58:F6:E8:7C:F4:7C:AF:7B:26:94:9D:DE</code>
+    </section>
+
+    <section id="donate-box" hidden>
+      <h2 data-t="donateTitle"></h2>
+      <p data-t="donate"></p>
+      <a id="donate" class="secondary" data-t="donateButton" href="#"></a>
+    </section>
+
+    <footer>
+      <p data-t="privacy"></p>
+    </footer>
+  </main>
+  <script src="assets/home.js"></script>
+</body>
+</html>

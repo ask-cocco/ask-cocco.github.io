@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.askcocco.app",
+      "sha256_cert_fingerprints": [
+        "10:D7:BD:47:8E:96:3B:5D:FB:17:73:0C:E3:0F:EC:B8:63:E4:16:B0:58:F6:E8:7C:F4:7C:AF:7B:26:94:9D:DE"
+      ]
+    }
+  }
+]

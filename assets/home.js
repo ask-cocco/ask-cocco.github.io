@@ -27,6 +27,7 @@
       updatesTitle: "Actualizaciones automáticas",
       updates: "Con la app gratuita Obtainium podés recibir cada versión nueva sin entrar a esta página: en Obtainium tocá «Agregar app» y pegá la dirección de las versiones de abajo.",
       allVersions: "Notas de la versión (y dirección para Obtainium)",
+      version: "Versión {v}, publicada el {d}",
       verifyTitle: "Verificar que es la app original",
       verify: "Todas las versiones están firmadas con la misma clave. Android no deja instalar encima una app firmada con otra. La huella del certificado es:",
       donateTitle: "Apoyá el proyecto",
@@ -57,6 +58,7 @@
       updatesTitle: "Automatic updates",
       updates: "With the free Obtainium app you get every new version without coming back here: in Obtainium tap “Add app” and paste the versions address below.",
       allVersions: "Release notes (and the address for Obtainium)",
+      version: "Version {v}, published {d}",
       verifyTitle: "Check it's the original app",
       verify: "Every version is signed with the same key, and Android won't install an app signed with another one over it. The certificate fingerprint is:",
       donateTitle: "Support the project",
@@ -87,6 +89,7 @@
       updatesTitle: "Mises à jour automatiques",
       updates: "Avec l'appli gratuite Obtainium, vous recevez chaque nouvelle version sans revenir ici : dans Obtainium, touchez « Ajouter une appli » et collez l'adresse des versions ci-dessous.",
       allVersions: "Notes de version (et adresse pour Obtainium)",
+      version: "Version {v}, publiée le {d}",
       verifyTitle: "Vérifier que c'est l'application d'origine",
       verify: "Toutes les versions sont signées avec la même clé, et Android n'installe pas par-dessus une appli signée avec une autre. L'empreinte du certificat est :",
       donateTitle: "Soutenir le projet",
@@ -111,6 +114,19 @@
     var all = document.getElementById("releases");
     all.href = releases;
     all.textContent = t.allVersions + ": " + releases;
+    // The version the button downloads, from GitHub's public API. If it can't be read, the line just stays hidden.
+    fetch("https://api.github.com/repos/" + repo + "/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (release) {
+        var tag = release && /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name || "");
+        if (!tag) return;
+        var when = new Date(release.published_at);
+        var date = isNaN(when) ? "" : when.toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" });
+        var line = document.getElementById("version");
+        line.textContent = t.version.replace("{v}", tag[1]).replace(date ? "{d}" : /,? [^,]*\{d\}/, date);
+        line.hidden = false;
+      })
+      .catch(function () {});
   }
   var donate = main.getAttribute("data-donate");
   if (/^https:\/\/\S+$/.test(donate)) {

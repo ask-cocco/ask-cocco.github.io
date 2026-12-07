@@ -114,19 +114,25 @@
     var all = document.getElementById("releases");
     all.href = releases;
     all.textContent = t.allVersions + ": " + releases;
-    // The version the button downloads, from GitHub's public API. If it can't be read, the line just stays hidden.
-    fetch("https://api.github.com/repos/" + repo + "/releases/latest")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (release) {
-        var tag = release && /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name || "");
-        if (!tag) return;
-        var when = new Date(release.published_at);
-        var date = isNaN(when) ? "" : when.toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" });
-        var line = document.getElementById("version");
-        line.textContent = t.version.replace("{v}", tag[1]).replace(date ? "{d}" : /,? [^,]*\{d\}/, date);
-        line.hidden = false;
-      })
-      .catch(function () {});
+    // The version the button downloads: written into the page when it was published. A page that wasn't (a local
+    // preview) asks GitHub's public API instead; if that can't be read, the line just stays hidden.
+    var showVersion = function (version, publishedAt) {
+      var when = new Date(publishedAt);
+      var date = isNaN(when) ? "" : when.toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "long", year: "numeric" });
+      var line = document.getElementById("version");
+      line.textContent = t.version.replace("{v}", version).replace(date ? "{d}" : /,? [^,]*\{d\}/, date);
+      line.hidden = false;
+    };
+    var written = /^\d+\.\d+\.\d+$/.exec(main.getAttribute("data-version") || "");
+    if (written) showVersion(written[0], main.getAttribute("data-published"));
+    else
+      fetch("https://api.github.com/repos/" + repo + "/releases/latest")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (release) {
+          var tag = release && /^v?(\d+\.\d+\.\d+)$/.exec(release.tag_name || "");
+          if (tag) showVersion(tag[1], release.published_at);
+        })
+        .catch(function () {});
   }
   var donate = main.getAttribute("data-donate");
   if (/^https:\/\/\S+$/.test(donate)) {

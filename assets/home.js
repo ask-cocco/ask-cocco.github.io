@@ -30,7 +30,7 @@
       version: "Versión {v}, publicada el {d}",
       verifyTitle: "Verificar que es la app original",
       verify: "Todas las versiones están firmadas con la misma clave. Android no deja instalar encima una app firmada con otra. La huella del certificado es:",
-      privacy: "Esta página no usa cookies ni rastreo. Ask Cocco no tiene servidores: tus datos quedan en tu teléfono.",
+      privacy: "Esta página no usa cookies ni rastreo. Ask Cocco no tiene servidores: tus datos quedan en tu teléfono. Solo envía informes técnicos de errores, sin datos tuyos, y los podés desactivar.",
     },
     en: {
       tagline: "Your AI assistant that prepares everything while you decide. Android beta.",
@@ -58,7 +58,7 @@
       version: "Version {v}, published {d}",
       verifyTitle: "Check it's the original app",
       verify: "Every version is signed with the same key, and Android won't install an app signed with another one over it. The certificate fingerprint is:",
-      privacy: "This page uses no cookies or tracking. Ask Cocco has no servers: your data stays on your phone.",
+      privacy: "This page uses no cookies or tracking. Ask Cocco has no servers: your data stays on your phone. It only sends technical error reports, with none of your data, and you can turn them off.",
     },
     fr: {
       tagline: "Votre assistant IA qui prépare tout pendant que vous décidez. Bêta Android.",
@@ -86,7 +86,7 @@
       version: "Version {v}, publiée le {d}",
       verifyTitle: "Vérifier que c'est l'application d'origine",
       verify: "Toutes les versions sont signées avec la même clé, et Android n'installe pas par-dessus une appli signée avec une autre. L'empreinte du certificat est :",
-      privacy: "Cette page n'utilise ni cookies ni pistage. Ask Cocco n'a pas de serveurs : vos données restent sur votre téléphone.",
+      privacy: "Cette page n'utilise ni cookies ni pistage. Ask Cocco n'a pas de serveurs : vos données restent sur votre téléphone. Elle n'envoie que des rapports techniques d'erreur, sans vos données, et vous pouvez les désactiver.",
     },
   };
 

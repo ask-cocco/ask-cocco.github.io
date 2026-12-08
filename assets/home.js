@@ -30,9 +30,6 @@
       version: "Versión {v}, publicada el {d}",
       verifyTitle: "Verificar que es la app original",
       verify: "Todas las versiones están firmadas con la misma clave. Android no deja instalar encima una app firmada con otra. La huella del certificado es:",
-      donateTitle: "Apoyá el proyecto",
-      donate: "Ask Cocco es gratis durante la beta. Si te ahorra tiempo, podés apoyar su desarrollo.",
-      donateButton: "Donar",
       privacy: "Esta página no usa cookies ni rastreo. Ask Cocco no tiene servidores: tus datos quedan en tu teléfono.",
     },
     en: {
@@ -61,9 +58,6 @@
       version: "Version {v}, published {d}",
       verifyTitle: "Check it's the original app",
       verify: "Every version is signed with the same key, and Android won't install an app signed with another one over it. The certificate fingerprint is:",
-      donateTitle: "Support the project",
-      donate: "Ask Cocco is free during the beta. If it saves you time, you can support its development.",
-      donateButton: "Donate",
       privacy: "This page uses no cookies or tracking. Ask Cocco has no servers: your data stays on your phone.",
     },
     fr: {
@@ -92,9 +86,6 @@
       version: "Version {v}, publiée le {d}",
       verifyTitle: "Vérifier que c'est l'application d'origine",
       verify: "Toutes les versions sont signées avec la même clé, et Android n'installe pas par-dessus une appli signée avec une autre. L'empreinte du certificat est :",
-      donateTitle: "Soutenir le projet",
-      donate: "Ask Cocco est gratuite pendant la bêta. Si elle vous fait gagner du temps, vous pouvez soutenir son développement.",
-      donateButton: "Faire un don",
       privacy: "Cette page n'utilise ni cookies ni pistage. Ask Cocco n'a pas de serveurs : vos données restent sur votre téléphone.",
     },
   };
@@ -133,10 +124,5 @@
           if (tag) showVersion(tag[1], release.published_at);
         })
         .catch(function () {});
-  }
-  var donate = main.getAttribute("data-donate");
-  if (/^https:\/\/\S+$/.test(donate)) {
-    document.getElementById("donate").href = donate;
-    document.getElementById("donate-box").hidden = false;
   }
 })();
